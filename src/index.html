@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudOps Infrastructure Status | Containerized Web Server</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="brand">
+        <span class="pulse-indicator" aria-hidden="true"></span>
+        <div>
+          <h1>CloudOps Infrastructure Status</h1>
+          <p class="tagline">Lightweight Nginx Container &bull; Responsive Status Portal</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="health-badge" id="health-status">Health: Checking...</span>
+        <button id="theme-toggle" class="btn btn-outline" type="button" aria-label="Toggle color theme">Toggle Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="summary-grid" aria-label="Cluster Summary Metrics">
+      <article class="metric-card">
+        <span class="metric-label">Total Monitored Services</span>
+        <strong class="metric-value" id="metric-total">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Operational</span>
+        <strong class="metric-value text-success" id="metric-healthy">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Degraded / Attention</span>
+        <strong class="metric-value text-warn" id="metric-degraded">0</strong>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Probe Latency</span>
+        <strong class="metric-value" id="metric-latency">-- ms</strong>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="services-heading">
+      <div class="panel-header">
+        <h2 id="services-heading">Containerized Service Matrix</h2>
+        <div class="filter-group" role="group" aria-label="Filter services by status">
+          <button class="btn btn-filter active" data-filter="all" type="button">All</button>
+          <button class="btn btn-filter" data-filter="healthy" type="button">Healthy</button>
+          <button class="btn btn-filter" data-filter="degraded" type="button">Degraded</button>
+          <button class="btn btn-primary" id="probe-btn" type="button">Run Health Probe</button>
+        </div>
+      </div>
+      <div class="service-grid" id="service-grid"></div>
+    </section>
+
+    <section class="two-col">
+      <article class="panel" aria-labelledby="sla-heading">
+        <h2 id="sla-heading">Availability &amp; SLA Calculator</h2>
+        <div class="sla-controls">
+          <label for="downtime-input">Monthly Downtime (minutes):</label>
+          <input id="downtime-input" type="number" min="0" max="43200" step="1" value="15">
+          <button id="calc-sla-btn" class="btn btn-primary" type="button">Calculate</button>
+        </div>
+        <p class="sla-result" id="sla-result">Monthly Availability: 99.97% (Tier: Three Nines+)</p>
+      </article>
+
+      <article class="panel" aria-labelledby="docker-heading">
+        <h2 id="docker-heading">Container Runtime Details</h2>
+        <ul class="detail-list">
+          <li><strong>Base Image:</strong> <code>nginx:1.27-alpine</code></li>
+          <li><strong>Exposed Port:</strong> <code>8080</code> (Non-root Nginx listener)</li>
+          <li><strong>Health Check:</strong> <code>GET /health</code> (30s interval)</li>
+          <li><strong>Security Headers:</strong> <code>nosniff</code>, <code>DENY</code>, strict CSP</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CloudOps Status Web Server &bull; Docker &bull; Nginx Alpine &bull; Automated Health Checks</p>
+    </div>
+  </footer>
+
+  <script src="js/metrics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

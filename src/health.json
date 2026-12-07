@@ -1,0 +1,6 @@
+{
+  "status": "healthy",
+  "service": "cloudops-docker-webserver",
+  "server": "nginx-alpine",
+  "version": "1.0.0"
+}
